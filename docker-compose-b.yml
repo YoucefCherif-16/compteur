@@ -1,0 +1,42 @@
+name: compteur-b
+
+services:
+  backend-a:
+    build: ./backend
+    restart: unless-stopped
+    networks:
+      net-a:
+        aliases:
+          - backend
+
+  frontend-a:
+    build: ./frontend
+    ports:
+      - "8091:80"
+    depends_on:
+      - backend-a
+    restart: unless-stopped
+    networks:
+      - net-a
+
+  backend-b:
+    build: ./backend
+    restart: unless-stopped
+    networks:
+      net-b:
+        aliases:
+          - backend
+
+  frontend-b:
+    build: ./frontend
+    ports:
+      - "8092:80"
+    depends_on:
+      - backend-b
+    restart: unless-stopped
+    networks:
+      - net-b
+
+networks:
+  net-a:
+  net-b:
